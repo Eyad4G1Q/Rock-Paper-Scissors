@@ -1,43 +1,75 @@
 console.log("Hello World");
+
+let humanScore = 0;
+let computerScore = 0;
 function getComputerChoice() {
     num = Math.random() *10;
-    if (num >=0 && num <4){
+    if (num >=0 && num <10/3){
         return "rock";
     }
-    else if( num >=4 && num <7){
+    else if( num >=4 && num <20/3){
         return "paper";
     }
     else return "scissors";
 }
+rockBtn = document.createElement('button');
+rockBtn.innerText = 'Rock';
+document.querySelector('body').append(rockBtn);
+score = document.createElement('p');
+score.innerHTML =`Your score:${humanScore}  <br>    Computer score:${computerScore}`;
+
+rockBtn.addEventListener('click',(e)=>{
+    getHumanChoice(e.target.innerText);
+});
+paperBtn = document.createElement('button');
+paperBtn.innerText = 'Paper';
+document.querySelector('body').append(paperBtn);
+paperBtn.addEventListener('click',(e)=>{
+    getHumanChoice(e.target.innerText);
+});
+scissorsBtn = document.createElement('button');
+scissorsBtn.innerText = 'Scissors';
+document.querySelector('body').append(scissorsBtn);
+scissorsBtn.addEventListener('click',(e)=>{
+    
+    
+    getHumanChoice(e.target.innerText);
+});
+
+    
+    
+
 function getHumanChoice(choice){
-   choice = prompt("What do you choose ?", "");
-    return choice.toLowerCase();
+   
+   playRound(choice,getComputerChoice());
 }
-let humanScore = 0;
-let computerScore = 0;
+results = document.createElement('div');
+
+document.body.append(results);
+results.append(score);
+para = document.createElement('p');
+results.append(para);
 function playRound(humanChoice,computerChoice){
-    if (humanChoice == computerChoice){
-        return "It is Draw ! You both choosed the same item !";
+   
+   let hChoice = humanChoice.toLowerCase();
+   
+    
+
+    if (hChoice == computerChoice){
+        para.innerText = "It is Draw ! You both choosed the same item !";
         
 
     }
-    else if ((humanChoice =="rock"&& computerChoice == "paper") || (humanChoice == "paper" && computerChoice == "scissors")||(humanChoice == "scissors" && computerChoice == "rock")){
-        return `You lost! the ${computerChoice} is stronger than ${humanChoice} !`
+    else if ((hChoice =="rock"&& computerChoice == "paper") || (hChoice == "paper" && computerChoice == "scissors")||(hChoice == "scissors" && computerChoice == "rock")){
+        para.innerText = `You lost! the ${computerChoice} is stronger than ${humanChoice} !`
         computerScore++
+        score.innerHTML =`Your score:${humanScore}  <br>    Computer score:${computerScore}`;
     }
     else {
-        return `You won! the ${humanChoice} is stronger than ${computerChoice} !`;
+        para.innerText = `You won! the ${humanChoice} is stronger than ${computerChoice} !`;
         humanScore++;
+        score.innerHTML =`Your score:${humanScore}  <br>    Computer score:${computerScore}`;
 }
 }
-function playGame(){
-    
-    console.log(playRound(getHumanChoice(),getComputerChoice()));
-    console.log(playRound(getHumanChoice(),getComputerChoice()));
-    console.log(playRound(getHumanChoice(),getComputerChoice()));
-    console.log(playRound(getHumanChoice(),getComputerChoice()));
-    console.log(playRound(getHumanChoice(),getComputerChoice()));
-    
-}
-playGame();
+
 
